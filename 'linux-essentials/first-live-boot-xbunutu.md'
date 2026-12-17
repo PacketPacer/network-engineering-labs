@@ -1,0 +1,27 @@
+# Lab: First Bootable USB + Live Linux Session
+Date: 2026-12-15
+Course: Jay Lacroix, LPI Linux Essentials (010-160)
+
+## What I built
+- Flashed a USB drive with balenaEtcher - my first time using Etcher
+- Booted my old Lenovo (Windows 10 Pro) from the USB with the F12 boot menu
+- Ran a live Linux session with "Try mode." Nothing was installed; Windows stayed untouched
+
+## What broke / what I changed
+- First attempt: Ubuntu Desktop 26.04 LTS. Picked the second boot option by mistake, got a blank purple screen, then the desktop loaded but froze - mouse moved, clicks did nothing, Ctrl+Alt+F3 was blank too.
+- Diagnosis: Ubuntu 26.04's GNOME desktop is too heavy for this old Lenovo
+- Fix: reflased the same USB with Xubuntu 26.04 LTS (Xfce desktop, much lighter). Etcher overwrote the USB - no uninstall needed
+- Result: Xubuntu live desktop loaded, terminal worked, Wi-Fi connected. Same Linux commands for my exam, right tool for the hardware
+
+## Commands I ran (terminal proof)
+`cat /etc/os-release` - Ubunutu 26.04 LTS (Resolute Raccoon)
+`uname -a` - Linux xbunutu 7.0.0-14-generic x86_64
+`whoami` - xubuntu
+`pwd` - /home/ubuntu
+`ls` - Desktop, Documents, Downloads, Music, Pictures, Public, Templates, Videos, snap
+`ip a` - Wi-Fi interface up with an address assigned; Ethernet down(no cable). Addresses kept out of the public note on purpose
+
+## What I learned
+- A live USB lets you run Linux without installing it - safe daily practice on a machine that still runs Windows
+- Match the desktop to the hardware. A freeze is diagnostic information, not a dead end
+- Etcher is the simple first-time tool
